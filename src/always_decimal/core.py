@@ -1,9 +1,9 @@
 # src/always_decimal/core.py
 from __future__ import annotations
-from decimal import Decimal, localcontext, ROUND_HALF_EVEN, InvalidOperation
-from typing import Union, Optional
 
-NumberLike = Union[float, int, str, Decimal]
+from decimal import ROUND_HALF_EVEN, Decimal, InvalidOperation, localcontext
+
+NumberLike = float | int | str | Decimal
 
 
 class DecimalCoercionError(ValueError):
@@ -31,7 +31,7 @@ def _to_decimal_raw(value: NumberLike) -> Decimal:
 
 
 # NEW: exact, no rounding/quantization helper
-def to_decimal_exact(value: Union[float, Decimal]) -> Decimal:
+def to_decimal_exact(value: float | Decimal) -> Decimal:
     """
     Convert a float or Decimal to a Decimal with exact value and no scaling/rounding.
     - Decimal -> returned as-is (same coefficient/exponent/sign)
@@ -47,7 +47,7 @@ def to_decimal_exact(value: Union[float, Decimal]) -> Decimal:
 def ensure_decimal(
     value: NumberLike,
     *,
-    scale: Optional[int] = None,
+    scale: int | None = None,
     rounding: str = ROUND_HALF_EVEN,
     clamp_exp: bool = True,
     normalize: bool = False,
