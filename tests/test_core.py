@@ -1,8 +1,9 @@
 # tests/test_core.py
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
+
 import pytest
 
-from always_decimal import ensure_decimal, DecimalCoercionError, to_decimal_exact
+from always_decimal import DecimalCoercionError, ensure_decimal, to_decimal_exact
 
 
 def test_decimal_passthrough():
